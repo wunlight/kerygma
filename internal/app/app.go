@@ -3,10 +3,13 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 
+	"github.com/wunlight/kerygma/internal/iam"
 	"github.com/wunlight/kerygma/internal/platform/config"
+	"github.com/wunlight/kerygma/internal/platform/database"
 	"github.com/wunlight/kerygma/internal/platform/httpserver"
 	"github.com/wunlight/kerygma/internal/telegram"
 )
@@ -45,18 +48,19 @@ func (a *App) Run(ctx context.Context) error {
 }
 
 func New(ctx context.Context, cfg config.Config, logger *slog.Logger) (*App, error) {
-	// db, err := database.Open(ctx, cfg.Database.DSN())
-	// if err != nil {
-	// 	return nil, fmt.Errorf("open database: %w", err)
-	// }
-	// logger.Info("database connected",
-	// 	"host", cfg.Database.Host,
-	// 	"port", cfg.Database.Port,
-	// 	"name", cfg.Database.Name,
-	// )
+	db, err := database.Open(ctx, cfg.Database.DSN())
+	if err != nil {
+		return nil, fmt.Errorf("open database: %w", err)
+	}
+	logger.Info("database connected",
+		"host", cfg.Database.Host,
+		"port", cfg.Database.Port,
+		"name", cfg.Database.Name,
+	)
 
 	router := buildRouter(
 		healthModule{},
+		iam.NewModule(db),
 		telegram.NewModule(cfg.TelegramBotToken),
 	)
 

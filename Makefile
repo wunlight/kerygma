@@ -17,3 +17,16 @@ tidy:
 
 clean:
 	rm -rf bin/
+
+migrate-up:
+	goose up
+
+migrate-down:
+	goose down
+
+migrate-status:
+	goose status
+
+migrate-new:
+	@test -n "$(name)" || (echo "usage: make migrate-new name=<nama>" && exit 1)
+	goose -s create $(name) sql
