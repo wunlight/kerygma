@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@plugin '@iconify/tailwind4';
+
+@layer components {
+  .btn {
+    --btn-padding: 0.75rem;
+    --btn-size: 2.25rem;
+    --btn-text-size: var(--text-base);
+    --btn-color: var(--color-blue-500);
+    --btn-text-color: var(--color-white);
+    --btn-bg: var(--btn-color);
+    --btn-bg-hover: color-mix(in srgb, var(--btn-color), white 15%);
+
+    @apply flex items-center justify-center rounded-md border cursor-pointer transition-all duration-200 active:scale-95;
+    gap: var(--btn-padding);
+    padding-inline: var(--btn-padding);
+    min-width: var(--btn-size);
+    height: var(--btn-size);
+    font-size: var(--btn-text-size);
+    color: var(--btn-text-color);
+    background-color: var(--btn-bg);
+    border-color: var(--btn-color);
+
+    &:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    &:disabled {
+      opacity: 75%;
+      pointer-events: none;
+    }
+  }
+
+  .btn.sm {
+    --btn-size: 2rem;
+    --btn-text-size: var(--text-sm);
+  }
+
+  .btn.lg {
+    --btn-size: 2.5rem;
+    --btn-text-size: var(--text-lg);
+  }
+
+  .btn.danger {
+    --btn-color: var(--color-red-500);
+  }
+
+  .btn.outlined {
+    --btn-text-color: var(--btn-color);
+    --btn-bg: transparent;
+    --btn-bg-hover: color-mix(in srgb, var(--btn-color) 15%, transparent);
+  }
+
+  .btn.no-padding {
+    --btn-padding: 0;
+  }
+
+  .card-surface {
+    @apply bg-white border border-slate-300;
+  }
+
+  .table thead tr th {
+    @apply px-3 py-1 font-medium text-left text-slate-700 bg-slate-100;
+
+    &:first-child {
+      @apply rounded-l-md;
+    }
+
+    &:last-child {
+      @apply rounded-r-md;
+    }
+  }
+
+  .table tbody tr:not(:last-child) {
+    @apply border-b border-slate-300;
+  }
+
+  .table tbody tr td {
+    @apply p-3;
+  }
+}
