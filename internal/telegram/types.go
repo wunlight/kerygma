@@ -27,12 +27,22 @@ type Update struct {
 	Message  Message `json:"message"`
 }
 
-type ChatRepository interface {
-	FetchConnectedChats(ctx context.Context) ([]Chat, error)
+type Repository interface {
+	FetchChats(ctx context.Context) ([]Chat, error)
+	SendMessage(ctx context.Context, chatID int64, text string) error
 }
 
 type telegramResponse struct {
-	Ok          bool        `json:"ok"`
-	Description string      `json:"description,omitempty"`
-	Result      []Update    `json:"result"`
+	Ok          bool     `json:"ok"`
+	Description string   `json:"description,omitempty"`
+	Result      []Update `json:"result"`
+}
+
+type sendNotificationRequest struct {
+	ChatID int64  `json:"chat_id"`
+	Text   string `json:"text"`
+}
+
+type broadcastNotificationRequest struct {
+	Text string `json:"text"`
 }

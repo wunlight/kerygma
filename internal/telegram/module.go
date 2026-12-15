@@ -8,7 +8,7 @@ type Module struct {
 
 func NewModule(botToken string) *Module {
 	client := newTelegramClient(botToken)
-	service := NewChatService(client)
+	service := NewService(client)
 	handler := NewHandler(service)
 	return &Module{handler: handler}
 }

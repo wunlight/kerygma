@@ -1,6 +1,7 @@
 package telegram
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -23,7 +24,7 @@ func newTelegramClient(token string) *telegramClient {
 	}
 }
 
-func (c *telegramClient) FetchConnectedChats(ctx context.Context) ([]Chat, error) {
+func (c *telegramClient) FetchChats(ctx context.Context) ([]Chat, error) {
 	if c.token == "" {
 		return nil, errors.New("TELEGRAM_BOT_TOKEN is empty")
 	}
@@ -50,6 +51,46 @@ func (c *telegramClient) FetchConnectedChats(ctx context.Context) ([]Chat, error
 	}
 
 	return extractUniqueChats(apiResp.Result), nil
+}
+
+func (c *telegramClient) SendMessage(ctx context.Context, chatID int64, text string) error {
+	if c.token == "" {
+		return errors.New("TELEGRAM_BOT_TOKEN is empty")
+	}
+
+	reqURL := fmt.Sprintf("%s/bot%s/sendMessage", c.apiURL, c.token)
+	payload := map[string]any{
+		"chat_id": chatID,
+		"text":    text,
+	}
+
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return fmt.Errorf("marshal sendMessage payload: %w", err)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, reqURL, bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return fmt.Errorf("hit telegram sendMessage: %w", err)
+	}
+	defer resp.Body.Close()
+
+	var apiResp telegramResponse
+	if err := json.NewDecoder(resp.Body).Decode(&apiResp); err != nil {
+		return fmt.Errorf("decode sendMessage response: %w", err)
+	}
+
+	if !apiResp.Ok {
+		return fmt.Errorf("telegram api error: %s", apiResp.Description)
+	}
+
+	return nil
 }
 
 func extractUniqueChats(updates []Update) []Chat {
