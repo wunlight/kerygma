@@ -1,42 +1,41 @@
 <script setup lang="ts">
-const createForm = ():PermissionForm => ({
-  key: '',
-  description: ''
-})
+const createForm = (): PermissionForm => ({
+  key: "",
+  description: "",
+});
 
-const form = ref<PermissionForm>(createForm())
-const showDialog = ref<boolean>(false)
+const form = ref<PermissionForm>(createForm());
+const showDialog = ref<boolean>(false);
 
 const resetForm = () => {
   form.value = createForm();
-}
+};
 
 const openDialog = () => {
-  showDialog.value = true
-}
+  showDialog.value = true;
+};
 
 const closeDialog = () => {
-  showDialog.value = false
-  resetForm()
-}
+  showDialog.value = false;
+  resetForm();
+};
 
 const handleSubmit = async () => {
   try {
-    const res = await $fetch('/api/permissions', {
-      method: 'POST',
-      body: form.value
-    })
-    console.log(res)
-    closeDialog()
+    const res = await $fetch("/api/permissions", {
+      method: "POST",
+      body: form.value,
+    });
+    closeDialog();
   } catch (e) {
-    console.error(e.response)
+    console.error("Failed to create permission", e);
   }
-}
+};
 </script>
 
 <template>
   <slot name="trigger" :open-dialog="openDialog" />
-  
+
   <UiDialog v-model="showDialog">
     <form @submit.prevent="handleSubmit" class="card-surface flex flex-col gap-3 p-3 rounded-md">
       <div class="flex items-center justify-between gap-3">

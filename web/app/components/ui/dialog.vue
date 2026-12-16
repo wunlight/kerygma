@@ -5,22 +5,22 @@ const props = withDefaults(
   }>(),
   {
     ignoreEsc: false,
-  }
+  },
 );
 
 const show = defineModel<boolean>({ default: false });
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || props.ignoreEsc) return;
+  if (event.key !== "Escape" || props.ignoreEsc) return;
   show.value = false;
 }
 
 function bindEscListener() {
-  window.addEventListener('keydown', handleKeydown);
+  window.addEventListener("keydown", handleKeydown);
 }
 
 function unbindEscListener() {
-  window.removeEventListener('keydown', handleKeydown);
+  window.removeEventListener("keydown", handleKeydown);
 }
 
 watch(
@@ -32,7 +32,7 @@ watch(
       unbindEscListener();
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onBeforeUnmount(() => {
@@ -42,7 +42,9 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport v-if="show" to="body">
-    <div class="fixed inset-0 z-9998 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
+    <div
+      class="fixed inset-0 z-9998 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm"
+    >
       <div class="flex flex-col max-w-[95%] max-h-[80%] overflow-hidden">
         <slot />
       </div>

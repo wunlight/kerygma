@@ -1,17 +1,13 @@
 <script setup lang="ts">
-const permissions = ref<PermissionDTO[]>([
-  {
-    id: "UUID",
-    key: "permission.manage",
-    description: "manage permissions",
-  },
-]);
-const isLoading = ref(false);
+const { data, pending } = useFetch<PermissionDTO[]>("/api/permissions", {
+  key: "permission-list",
+  default: () => [],
+});
 </script>
 
 <template>
   <div class="flex flex-col p-3 h-full">
-    <div class="card-surface flex flex-col gap-3 p-3 rounded-md">
+    <div class="card-surface flex flex-col gap-3 p-3 min-h-0 rounded-md overflow-hidden">
       <div class="flex items-center justify-between">
         <h6 class="font-medium text-xl">Permission Manager</h6>
         <PermissionCreateDialog>
@@ -23,41 +19,43 @@ const isLoading = ref(false);
           </template>
         </PermissionCreateDialog>
       </div>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Key</th>
-            <th>Description</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <template v-if="permissions.length > 0">
-            <tr v-for="item in permissions" :key="item.id">
-              <td>{{ item.key }}</td>
-              <td>{{ item.description }}</td>
-              <td>
-                <div class="flex justify-end gap-1.5">
-                  <button class="btn outlined sm no-padding">
-                    <span class="icon-[tabler--pencil]"></span>
-                  </button>
-                  <button class="btn danger outlined sm no-padding">
-                    <span class="icon-[tabler--trash]"></span>
-                  </button>
-                </div>
+      <div class="flex flex-col min-h-0 overflow-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Description</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <template v-if="data && data.length > 0">
+              <tr v-for="item in data" :key="item.id">
+                <td>{{ item.key }}</td>
+                <td>{{ item.description }}</td>
+                <td>
+                  <div class="flex justify-end gap-1.5">
+                    <button class="btn outlined sm no-padding">
+                      <span class="icon-[tabler--pencil]"></span>
+                    </button>
+                    <button class="btn danger outlined sm no-padding">
+                      <span class="icon-[tabler--trash]"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </template>
+            <tr v-else>
+              <td colspan="3">
+                <p v-if="pending" class="py-1.5 text-center text-slate-500">
+                  Loading Permissions...
+                </p>
+                <p v-else class="py-1.5 text-center text-slate-500">No Permission Found.</p>
               </td>
             </tr>
-          </template>
-          <tr v-else>
-            <td colspan="3">
-              <p v-if="isLoading" class="py-1.5 text-center text-slate-500">
-                Loading Permissions...
-              </p>
-              <p v-else class="py-1.5 text-center text-slate-500">No Permission Found.</p>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </template>

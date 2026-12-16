@@ -47,7 +47,7 @@
   }
 
   .btn.plain {
-    --btn-color: var(--color-slate-950)
+    --btn-color: var(--color-slate-950);
   }
 
   .btn.outlined {
@@ -71,6 +71,14 @@
     @apply bg-white border border-slate-300;
   }
 
+  .table {
+    @apply relative isolate;
+  }
+
+  .table thead {
+    @apply sticky top-0 z-1;
+  }
+
   .table thead tr th {
     @apply px-3 py-1 font-medium text-left text-slate-700 bg-slate-100;
 
@@ -81,6 +89,10 @@
     &:last-child {
       @apply rounded-r-md;
     }
+  }
+
+  .table tbody {
+    @apply relative z-0;
   }
 
   .table tbody tr:not(:last-child) {

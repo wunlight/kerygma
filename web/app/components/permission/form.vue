@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const form = defineModel<PermissionForm>({ required: true })
+const form = defineModel<PermissionForm>({ required: true });
 </script>
 
 <template>
