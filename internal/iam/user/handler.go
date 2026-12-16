@@ -3,7 +3,7 @@ package user
 import (
 	"net/http"
 
-	json "github.com/wunlight/kerygma/internal/shared/json"
+	"github.com/wunlight/kerygma/internal/shared/json"
 )
 
 type Handler struct {
@@ -23,17 +23,12 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 }
 
 func (h *Handler) handleCreate(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		Name         string `json:"name"`
-		Email        string `json:"email"`
-		PasswordHash string `json:"password_hash"`
-		RoleID       string `json:"role_id"`
-	}
+	var req CreatePayload
 	if err := json.Decode(w, r, &req); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		http.Error(w, `invalid request body`, http.StatusBadRequest)
 		return
 	}
-	if err := h.service.Create(r.Context(), req.Name, req.Email, req.PasswordHash, req.RoleID); err != nil {
+	if err := h.service.Create(r.Context(), req); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -61,17 +56,12 @@ func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) handleUpdate(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	var req struct {
-		Name         string `json:"name"`
-		Email        string `json:"email"`
-		PasswordHash string `json:"password_hash"`
-		RoleID       string `json:"role_id"`
-	}
+	var req UpdatePayload
 	if err := json.Decode(w, r, &req); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		http.Error(w, `invalid request body`, http.StatusBadRequest)
 		return
 	}
-	if err := h.service.Update(r.Context(), id, req.Name, req.Email, req.PasswordHash, req.RoleID); err != nil {
+	if err := h.service.Update(r.Context(), id, req); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

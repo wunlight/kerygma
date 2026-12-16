@@ -1,0 +1,62 @@
+<script setup lang="ts">
+interface Props {
+  data: UserDTO;
+}
+const props = defineProps<Props>();
+
+interface Emit {
+  success: [];
+}
+const emit = defineEmits<Emit>();
+
+const showDialog = ref<boolean>(false);
+
+const openDialog = () => {
+  showDialog.value = true;
+};
+
+const closeDialog = () => {
+  showDialog.value = false;
+};
+
+const handleDelete = async () => {
+  try {
+    await $fetch(`/api/users/${props.data.id}`, {
+      method: "DELETE",
+    });
+    closeDialog();
+    emit("success");
+  } catch (e) {
+    console.error("Failed to delete user", e);
+  }
+};
+</script>
+
+<template>
+  <slot name="trigger" :open-dialog="openDialog" />
+
+  <UiDialog v-model="showDialog">
+    <div class="card-surface flex flex-col gap-3 p-3 rounded-md">
+      <div class="flex items-center justify-between gap-3">
+        <h6 class="font-medium text-xl">Delete User</h6>
+        <button class="btn plain text no-padding" @click="closeDialog">
+          <span class="icon-[tabler--x]"></span>
+        </button>
+      </div>
+      <hr />
+      <p class="max-w-sm">
+        Are you sure you want to delete <span class="text-red-500">{{ data.name }}</span
+        >? This action cannot be undone.
+      </p>
+      <hr />
+      <div class="flex justify-end gap-3">
+        <button class="btn plain outlined" @click="closeDialog">
+          <span>Cancel</span>
+        </button>
+        <button class="btn danger outlined" @click="handleDelete">
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </UiDialog>
+</template>

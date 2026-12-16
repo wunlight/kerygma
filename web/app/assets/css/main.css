@@ -118,6 +118,10 @@
 
   .form-control input {
     @apply px-3;
+
+    &:disabled {
+      @apply bg-slate-300 text-slate-700 pointer-events-none;
+    }
   }
 
   .select {
@@ -135,7 +139,7 @@
   }
 
   .select select {
-    @apply pl-3 pr-9 h-full bg-transparent appearance-none focus:outline-none;
+    @apply pl-3 pr-9 size-full bg-transparent appearance-none focus:outline-none;
   }
 
   .select select::-ms-expand {

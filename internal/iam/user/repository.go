@@ -4,14 +4,17 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+
+	"github.com/alexedwards/argon2id"
 )
 
 type Repository interface {
 	Create(ctx context.Context, name string, email string, passwordHash string, roleID string) error
 	GetByID(ctx context.Context, id string) (User, error)
 	List(ctx context.Context) ([]User, error)
-	Update(ctx context.Context, id string, name string, email string, passwordHash string, roleID string) error
+	Update(ctx context.Context, id string, name string, roleID string) error
 	Delete(ctx context.Context, id string) error
+	HashPassword(password string) (string, error)
 }
 
 type userRepository struct {
@@ -59,9 +62,9 @@ func (r *userRepository) List(ctx context.Context) ([]User, error) {
 	return items, rows.Err()
 }
 
-func (r *userRepository) Update(ctx context.Context, id string, name string, email string, passwordHash string, roleID string) error {
-	query := `UPDATE users SET name = $1, email = $2, password_hash = $3, role_id = $4 WHERE id = $5`
-	_, err := r.db.ExecContext(ctx, query, name, email, passwordHash, roleID, id)
+func (r *userRepository) Update(ctx context.Context, id string, name string, roleID string) error {
+	query := `UPDATE users SET name = $1, role_id = $2 WHERE id = $3`
+	_, err := r.db.ExecContext(ctx, query, name, roleID, id)
 	return err
 }
 
@@ -69,4 +72,16 @@ func (r *userRepository) Delete(ctx context.Context, id string) error {
 	query := `DELETE FROM users WHERE id = $1`
 	_, err := r.db.ExecContext(ctx, query, id)
 	return err
+}
+
+func (r *userRepository) HashPassword(password string) (string, error) {
+	hash, err := argon2id.CreateHash(password, argon2id.DefaultParams)
+	if err != nil {
+		return "", fmt.Errorf("hash password: %w", err)
+	}
+	return hash, nil
+}
+
+func (r *userRepository) VerifyPassword(password, hash string) (bool, error) {
+	return argon2id.ComparePasswordAndHash(password, hash)
 }

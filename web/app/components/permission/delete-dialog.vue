@@ -9,7 +9,7 @@ interface Emit {
 }
 const emit = defineEmits<Emit>();
 
-  const showDialog = ref<boolean>(false);
+const showDialog = ref<boolean>(false);
 
 const openDialog = () => {
   showDialog.value = true;

@@ -46,7 +46,8 @@ const handleDelete = async () => {
       <hr />
       <p class="max-w-sm">
         Are you sure you want to delete
-        <span class="text-red-500">{{ data.name }}</span>? This action cannot be undone.
+        <span class="text-red-500">{{ data.name }}</span
+        >? This action cannot be undone.
       </p>
       <hr />
       <div class="flex justify-end gap-3">
