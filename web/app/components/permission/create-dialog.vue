@@ -1,8 +1,8 @@
 <script setup lang="ts">
 interface Emit {
-  'success': []
+  success: [];
 }
-const emit = defineEmits<Emit>()
+const emit = defineEmits<Emit>();
 
 const createForm = (): PermissionForm => ({
   key: "",
@@ -32,7 +32,7 @@ const handleSubmit = async () => {
       body: form.value,
     });
     closeDialog();
-    emit('success')
+    emit("success");
   } catch (e) {
     console.error("Failed to create permission", e);
   }

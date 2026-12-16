@@ -1,13 +1,13 @@
 <script setup lang="ts">
 interface Props {
-  data: PermissionDTO
+  data: PermissionDTO;
 }
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 interface Emit {
-  'success': []
+  success: [];
 }
-const emit = defineEmits<Emit>()
+const emit = defineEmits<Emit>();
 
 const createForm = (): PermissionForm => ({
   key: props.data.key ?? "",
@@ -37,7 +37,7 @@ const handleSubmit = async () => {
       body: form.value,
     });
     closeDialog();
-    emit('success')
+    emit("success");
   } catch (e) {
     console.error("Failed to update permission", e);
   }

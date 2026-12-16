@@ -1,25 +1,15 @@
 <script setup lang="ts">
 interface Props {
-  data: PermissionDTO
+  data: PermissionDTO;
 }
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 interface Emit {
-  'success': []
+  success: [];
 }
-const emit = defineEmits<Emit>()
+const emit = defineEmits<Emit>();
 
-const createForm = (): PermissionForm => ({
-  key: props.data.key ?? "",
-  description: props.data.description ?? "",
-});
-
-const form = ref<PermissionForm>(createForm());
-const showDialog = ref<boolean>(false);
-
-const resetForm = () => {
-  form.value = createForm();
-};
+  const showDialog = ref<boolean>(false);
 
 const openDialog = () => {
   showDialog.value = true;
@@ -27,7 +17,6 @@ const openDialog = () => {
 
 const closeDialog = () => {
   showDialog.value = false;
-  resetForm();
 };
 
 const handleDelete = async () => {
@@ -36,7 +25,7 @@ const handleDelete = async () => {
       method: "DELETE",
     });
     closeDialog();
-    emit('success')
+    emit("success");
   } catch (e) {
     console.error("Failed to delete permission", e);
   }
@@ -56,7 +45,8 @@ const handleDelete = async () => {
       </div>
       <hr />
       <p class="max-w-sm">
-        Are you sure you want to delete <span class="text-red-500">{{ data.key }}</span>? This action cannot be undone.
+        Are you sure you want to delete <span class="text-red-500">{{ data.key }}</span
+        >? This action cannot be undone.
       </p>
       <hr />
       <div class="flex justify-end gap-3">

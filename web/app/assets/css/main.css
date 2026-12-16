@@ -111,8 +111,35 @@
     @apply text-sm text-slate-500;
   }
 
+  .form-control input,
+  .select {
+    @apply h-9 bg-white border border-slate-300 focus:outline-2 focus:outline-blue-500 rounded-md;
+  }
+
   .form-control input {
-    @apply px-3 h-9 bg-white border border-slate-300 focus:outline-2 focus:outline-blue-500 rounded-md;
+    @apply px-3;
+  }
+
+  .select {
+    @apply relative flex items-center gap-3;
+  }
+
+  .select::after {
+    @apply absolute right-3;
+    content: "";
+    width: 0.7em;
+    height: 0.4em;
+    background-color: var(--color-slate-500);
+    clip-path: polygon(100% 0%, 0 0%, 50% 100%);
+    pointer-events: none;
+  }
+
+  .select select {
+    @apply pl-3 pr-9 h-full bg-transparent appearance-none focus:outline-none;
+  }
+
+  .select select::-ms-expand {
+    display: none;
   }
 }
 
