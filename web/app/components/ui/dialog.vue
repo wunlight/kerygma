@@ -8,7 +8,7 @@ const props = withDefaults(
   }
 );
 
-const show = defineModel({ default: false });
+const show = defineModel<boolean>({ default: false });
 
 function handleKeydown(event: KeyboardEvent) {
   if (event.key !== 'Escape' || props.ignoreEsc) return;
@@ -28,7 +28,7 @@ watch(
   ([isOpen, isIgnored]) => {
     if (isOpen && !isIgnored) {
       bindEscListener();
-    } else {
+    } else if (isOpen) {
       unbindEscListener();
     }
   },

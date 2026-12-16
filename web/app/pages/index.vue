@@ -14,10 +14,14 @@ const isLoading = ref(false);
     <div class="card-surface flex flex-col gap-3 p-3 rounded-md">
       <div class="flex items-center justify-between">
         <h6 class="font-medium text-xl">Permission Manager</h6>
-        <button class="btn outlined">
-          <span class="icon-[tabler--plus]"></span>
-          <span>Add Permission</span>
-        </button>
+        <PermissionCreateDialog>
+          <template #trigger="{ openDialog }">
+            <button class="btn outlined" @click="openDialog">
+              <span class="icon-[tabler--plus]"></span>
+              <span>Add Permission</span>
+            </button>
+          </template>
+        </PermissionCreateDialog>
       </div>
       <table class="table">
         <thead>

@@ -46,10 +46,21 @@
     --btn-color: var(--color-red-500);
   }
 
+  .btn.plain {
+    --btn-color: var(--color-slate-950)
+  }
+
   .btn.outlined {
     --btn-text-color: var(--btn-color);
     --btn-bg: transparent;
     --btn-bg-hover: color-mix(in srgb, var(--btn-color) 15%, transparent);
+  }
+
+  .btn.text {
+    --btn-text-color: var(--btn-color);
+    --btn-bg: transparent;
+    --btn-bg-hover: color-mix(in srgb, var(--btn-color) 15%, transparent);
+    @apply border-none;
   }
 
   .btn.no-padding {
@@ -79,4 +90,20 @@
   .table tbody tr td {
     @apply p-3;
   }
+
+  .form-control {
+    @apply flex flex-col gap-1;
+  }
+
+  .form-control label {
+    @apply text-sm text-slate-500;
+  }
+
+  .form-control input {
+    @apply px-3 h-9 bg-white border border-slate-300 focus:outline-2 focus:outline-blue-500 rounded-md;
+  }
+}
+
+hr {
+  border-color: var(--color-slate-300);
 }

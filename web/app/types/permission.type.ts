@@ -3,3 +3,8 @@ export interface PermissionDTO {
   key: string;
   description: string;
 }
+
+export interface PermissionForm {
+  key: string;
+  description: string;
+}
