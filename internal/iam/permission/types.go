@@ -6,3 +6,8 @@ type Permission struct {
 	Description string `json:"description"`
 	CreatedAt   string `json:"created_at"`
 }
+
+type PermissionPayload struct {
+	Key        string `json:"key"`
+	Description string `json:"description,omitempty"`
+}

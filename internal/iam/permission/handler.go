@@ -22,14 +22,12 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 }
 
 func (h *Handler) handleCreate(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		Text string `json:"text"`
-	}
+	var req PermissionPayload
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, `invalid request body`, http.StatusBadRequest)
 		return
 	}
-	if err := h.service.Create(r.Context(), req.Text); err != nil {
+	if err := h.service.Create(r.Context(), req); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -57,14 +55,12 @@ func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) handleUpdate(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	var req struct {
-		Text string `json:"text"`
-	}
+	var req PermissionPayload
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, `invalid request body`, http.StatusBadRequest)
 		return
 	}
-	if err := h.service.Update(r.Context(), id, req.Text); err != nil {
+	if err := h.service.Update(r.Context(), id, req); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

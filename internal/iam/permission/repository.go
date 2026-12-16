@@ -7,10 +7,10 @@ import (
 )
 
 type Repository interface {
-	Create(ctx context.Context, text string) error
+	Create(ctx context.Context, payload PermissionPayload) error
 	GetByID(ctx context.Context, id string) (Permission, error)
 	List(ctx context.Context) ([]Permission, error)
-	Update(ctx context.Context, id string, text string) error
+	Update(ctx context.Context, id string, payload PermissionPayload) error
 	Delete(ctx context.Context, id string) error
 }
 
@@ -22,9 +22,9 @@ func NewPermissionRepository(db *sql.DB) *permissionRepository {
 	return &permissionRepository{db: db}
 }
 
-func (r *permissionRepository) Create(ctx context.Context, text string) error {
+func (r *permissionRepository) Create(ctx context.Context, payload PermissionPayload) error {
 	query := `INSERT INTO permissions (key, description) VALUES ($1, $2)`
-	_, err := r.db.ExecContext(ctx, query, text, text)
+	_, err := r.db.ExecContext(ctx, query, payload.Key, payload.Description)
 	return err
 }
 
@@ -59,9 +59,9 @@ func (r *permissionRepository) List(ctx context.Context) ([]Permission, error) {
 	return items, rows.Err()
 }
 
-func (r *permissionRepository) Update(ctx context.Context, id string, text string) error {
-	query := `UPDATE permissions SET key = $1 WHERE id = $2`
-	_, err := r.db.ExecContext(ctx, query, text, id)
+func (r *permissionRepository) Update(ctx context.Context, id string, payload PermissionPayload) error {
+	query := `UPDATE permissions SET key = $1, description = $2 WHERE id = $3`
+	_, err := r.db.ExecContext(ctx, query, payload.Key, payload.Description, id)
 	return err
 }
 
