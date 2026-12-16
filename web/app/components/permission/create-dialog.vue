@@ -1,4 +1,9 @@
 <script setup lang="ts">
+interface Emit {
+  'success': []
+}
+const emit = defineEmits<Emit>()
+
 const createForm = (): PermissionForm => ({
   key: "",
   description: "",
@@ -22,11 +27,12 @@ const closeDialog = () => {
 
 const handleSubmit = async () => {
   try {
-    const res = await $fetch("/api/permissions", {
+    await $fetch("/api/permissions", {
       method: "POST",
       body: form.value,
     });
     closeDialog();
+    emit('success')
   } catch (e) {
     console.error("Failed to create permission", e);
   }
