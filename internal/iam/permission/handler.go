@@ -1,8 +1,9 @@
 package permission
 
 import (
-	"encoding/json"
 	"net/http"
+
+	json "github.com/wunlight/kerygma/internal/shared/json"
 )
 
 type Handler struct {
@@ -23,8 +24,8 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 
 func (h *Handler) handleCreate(w http.ResponseWriter, r *http.Request) {
 	var req PermissionPayload
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, `invalid request body`, http.StatusBadRequest)
+	if err := json.Decode(w, r, &req); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 	if err := h.service.Create(r.Context(), req); err != nil {
@@ -41,7 +42,7 @@ func (h *Handler) handleGetByID(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return
 	}
-	_ = json.NewEncoder(w).Encode(p)
+	json.WriteResponse(w, http.StatusOK, p)
 }
 
 func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
@@ -50,14 +51,14 @@ func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	_ = json.NewEncoder(w).Encode(items)
+	json.WriteResponse(w, http.StatusOK, items)
 }
 
 func (h *Handler) handleUpdate(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	var req PermissionPayload
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, `invalid request body`, http.StatusBadRequest)
+	if err := json.Decode(w, r, &req); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 	if err := h.service.Update(r.Context(), id, req); err != nil {
