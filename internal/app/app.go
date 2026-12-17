@@ -60,7 +60,7 @@ func New(ctx context.Context, cfg config.Config, logger *slog.Logger) (*App, err
 
 	router := buildRouter(
 		healthModule{},
-		iam.NewModule(db),
+		iam.NewModule(db, cfg.JWTSecret),
 		telegram.NewModule(cfg.TelegramBotToken),
 	)
 

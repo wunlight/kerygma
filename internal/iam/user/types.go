@@ -5,16 +5,17 @@ type User struct {
 	Name         string `json:"name"`
 	Email        string `json:"email"`
 	PasswordHash string `json:"-"`
-	RoleID       string `json:"role_id"`
+	RoleID       string `json:"-"`
+	RoleName     string `json:"role_name"`
 	CreatedAt    string `json:"created_at"`
 }
 
 type UserResponse struct {
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Email     string `json:"email"`
-	RoleID    string `json:"role_id"`
-	CreatedAt string `json:"created_at"`
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	Email     string   `json:"email"`
+	RoleName  string   `json:"role_name"`
+	Permissions []string `json:"permissions"`
 }
 
 type CreatePayload struct {

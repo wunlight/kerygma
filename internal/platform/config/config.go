@@ -14,6 +14,7 @@ type Config struct {
 	ShutdownTimeout  time.Duration
 	Database         DBConfig
 	TelegramBotToken string
+	JWTSecret        string
 }
 
 func (c Config) IsProduction() bool { return c.Env == "production" }

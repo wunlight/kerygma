@@ -15,6 +15,7 @@ type Repository interface {
 	Update(ctx context.Context, id string, name string, roleID string) error
 	Delete(ctx context.Context, id string) error
 	HashPassword(password string) (string, error)
+	GetByEmail(ctx context.Context, email string) (User, error)
 }
 
 type userRepository struct {
@@ -82,6 +83,17 @@ func (r *userRepository) HashPassword(password string) (string, error) {
 	return hash, nil
 }
 
-func (r *userRepository) VerifyPassword(password, hash string) (bool, error) {
-	return argon2id.ComparePasswordAndHash(password, hash)
+func (r *userRepository) GetByEmail(ctx context.Context, email string) (User, error) {
+	query := `SELECT id, name, email, password_hash, role_id, created_at FROM users WHERE email = $1`
+	row := r.db.QueryRowContext(ctx, query, email)
+
+	var u User
+	err := row.Scan(&u.ID, &u.Name, &u.Email, &u.PasswordHash, &u.RoleID, &u.CreatedAt)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return User{}, fmt.Errorf("user get by email: %w", err)
+		}
+		return User{}, fmt.Errorf("user get by email: %w", err)
+	}
+	return u, nil
 }
