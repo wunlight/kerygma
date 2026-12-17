@@ -3,7 +3,7 @@ export interface UserDTO {
   name: string;
   email: string;
   role_id: string;
-  created_at: string;
+  role_name: string;
 }
 
 export interface CreateUserForm {

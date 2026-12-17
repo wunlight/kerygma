@@ -151,7 +151,7 @@
   }
 
   .toggle-switch::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 0.125rem;
     top: 50%;
@@ -160,7 +160,9 @@
     width: 1.25rem;
     background-color: var(--color-slate-400);
     border-radius: 999px;
-    transition: left 200ms, background-color 200ms;
+    transition:
+      left 200ms,
+      background-color 200ms;
   }
 
   .toggle-switch:has(input:checked) {

@@ -21,7 +21,10 @@
         </button>
       </div>
       <div class="flex-1 py-1">
-        <button class="btn plain text justify-start w-full" @click="navigateTo('/profile/notification')">
+        <button
+          class="btn plain text justify-start w-full"
+          @click="navigateTo('/profile/notification')"
+        >
           <span class="icon-[tabler--bell] text-xl"></span>
           <span>Notification</span>
         </button>
