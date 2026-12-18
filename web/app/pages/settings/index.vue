@@ -1,4 +1,9 @@
 <script setup lang="ts">
+definePageMeta({
+  layout: 'main',
+  middleware: ['auth']
+})
+
 const authStore = useAuthStore()
 </script>
 
@@ -27,7 +32,7 @@ const authStore = useAuthStore()
       <div class="flex-1 py-1">
         <button
           class="btn plain text justify-start w-full"
-          @click="navigateTo('/profile/notification')"
+          @click="navigateTo('/settings/notification')"
         >
           <span class="icon-[tabler--bell] text-xl"></span>
           <span>Notification</span>
