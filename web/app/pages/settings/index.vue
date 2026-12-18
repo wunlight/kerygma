@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const authStore = useAuthStore()
+</script>
+
 <template>
   <div class="flex flex-col gap-3 p-3">
     <div class="card-surface flex items-center gap-3 p-3 rounded-md">
@@ -5,8 +9,8 @@
         <span class="icon-[tabler--user] text-3xl"></span>
       </div>
       <div class="flex flex-col flex-1 overflow-hidden">
-        <p class="truncate">Name</p>
-        <p class="text-sm text-slate-500">Role</p>
+        <p class="truncate">{{ authStore.user?.name || 'Unauthorized' }}</p>
+        <p class="text-sm text-slate-500">{{ authStore.user?.role_name || '-' }}</p>
       </div>
       <button class="btn danger outlined no-padding">
         <span class="icon-[tabler--logout]"></span>
