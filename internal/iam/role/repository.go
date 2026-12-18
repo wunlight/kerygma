@@ -45,7 +45,7 @@ func (r *roleRepository) GetByID(ctx context.Context, id string) (Role, error) {
 		return Role{}, fmt.Errorf("role get by id: %w", err)
 	}
 
-	// Fetch permission IDs for this role
+
 	rl.PermissionIDs, err = r.getPermissionIDs(ctx, rl.ID)
 	if err != nil {
 		return Role{}, fmt.Errorf("get role permissions: %w", err)
@@ -127,7 +127,7 @@ func (r *roleRepository) GetCurrentPermissions(ctx context.Context, roleID strin
 	return ids, rows.Err()
 }
 
-// getPermissionIDs fetches permission IDs from role_permissions table
+
 func (r *roleRepository) getPermissionIDs(ctx context.Context, roleID string) ([]string, error) {
 	query := `SELECT permission_id FROM role_permissions WHERE role_id = $1`
 	rows, err := r.db.QueryContext(ctx, query, roleID)

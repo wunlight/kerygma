@@ -11,6 +11,14 @@ type LoginRequest struct {
 	Password string `json:"password"`
 }
 
+type MeResponse struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	Email       string   `json:"email"`
+	RoleName    string   `json:"role_name"`
+	Permissions []string `json:"permissions"`
+}
+
 type Handler struct {
 	service Service
 	secret  string
@@ -22,6 +30,7 @@ func NewHandler(service Service, secret string) *Handler {
 
 func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /login", h.handleLogin)
+	mux.HandleFunc("GET /me", h.handleMe)
 }
 
 func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
@@ -54,4 +63,27 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 	http.SetCookie(w, cookie)
 
 	json.WriteResponse(w, http.StatusOK, resp)
+}
+
+func (h *Handler) handleMe(w http.ResponseWriter, r *http.Request) {
+
+	cookie, err := r.Cookie("token")
+	if err != nil {
+		http.Error(w, `unauthorized`, http.StatusUnauthorized)
+		return
+	}
+
+	token := cookie.Value
+	if token == "" {
+		http.Error(w, `unauthorized`, http.StatusUnauthorized)
+		return
+	}
+
+	u, err := h.service.Me(r.Context(), token)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusUnauthorized)
+		return
+	}
+
+	json.WriteResponse(w, http.StatusOK, u)
 }
